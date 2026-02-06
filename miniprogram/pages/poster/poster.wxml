@@ -1,0 +1,78 @@
+<!--pages/poster/poster.wxml-->
+<view class="container">
+  <!-- 步骤1: 展示祝福语 -->
+  <block wx:if="{{step === 1}}">
+    <view class="poster-card">
+      <view class="poster-wrapper">
+        <image class="poster-image" src="{{imageUrl}}" mode="widthFix" />
+        <view class="blessing-tag">{{blessing}}</view>
+      </view>
+    </view>
+    
+    <button class="btn-primary" bindtap="handleNextStep">
+      下一步 - 选择相框
+    </button>
+  </block>
+
+  <!-- 步骤2: 选择相框 -->
+  <block wx:if="{{step === 2}}">
+    <view class="poster-card">
+      <view class="poster-wrapper frame-{{selectedFrame}}">
+        <image class="poster-image" src="{{imageUrl}}" mode="widthFix" />
+        <view class="blessing-tag">{{blessing}}</view>
+      </view>
+    </view>
+
+    <view class="frame-section">
+      <view class="section-title">选择相框样式</view>
+      <view class="frame-options">
+        <view 
+          class="frame-option {{selectedFrame === item.id ? 'selected' : ''}}"
+          wx:for="{{frames}}"
+          wx:key="id"
+          data-frame="{{item.id}}"
+          bindtap="handleSelectFrame"
+        >
+          <view class="frame-preview frame-preview-{{item.id}}"></view>
+          <text class="frame-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="handleComplete">
+      完成
+    </button>
+  </block>
+
+  <!-- 步骤3: 保存海报 -->
+  <block wx:if="{{step === 3}}">
+    <view class="poster-card">
+      <view class="poster-wrapper frame-{{selectedFrame}}">
+        <image class="poster-image" src="{{imageUrl}}" mode="widthFix" />
+        <view class="blessing-tag">{{blessing}}</view>
+      </view>
+    </view>
+
+    <button class="btn-primary btn-save" bindtap="handleSave">
+      💾 保存到相册
+    </button>
+  </block>
+
+  <!-- Canvas用于生成海报（隐藏） -->
+  <canvas 
+    type="2d" 
+    id="posterCanvas" 
+    class="poster-canvas"
+    style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+  />
+</view>
+
+<!-- 保存成功弹窗 -->
+<view class="modal-overlay" wx:if="{{showSaveModal}}" catchtap="closeSaveModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-icon">✅</view>
+    <view class="modal-title">保存成功</view>
+    <view class="modal-message">海报已保存到您的相册</view>
+    <button class="modal-btn" bindtap="handleFinish">完成</button>
+  </view>
+</view>

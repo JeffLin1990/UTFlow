@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/upload/upload",
+    "pages/blessing/blessing",
+    "pages/puzzle/puzzle",
+    "pages/poster/poster",
+    "pages/expired/expired"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "时光里的你",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "cloud": true,
+  "lazyCodeLoading": "requiredComponents"
+}

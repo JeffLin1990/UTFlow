@@ -1,0 +1,15 @@
+<!--pages/expired/expired.wxml-->
+<view class="container">
+  <view class="expired-content">
+    <view class="expired-icon">⏰</view>
+    <view class="expired-title">拼图已过期</view>
+    <view class="expired-message">
+      不如自己创建一个吧！
+      <text class="sub-text">为您的好友送上专属祝福</text>
+    </view>
+    
+    <button class="btn-create" bindtap="handleCreate">
+      创建拼图
+    </button>
+  </view>
+</view>

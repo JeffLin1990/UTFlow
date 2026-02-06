@@ -1,0 +1,54 @@
+<!--pages/blessing/blessing.wxml-->
+<view class="container">
+  <!-- 图片预览 -->
+  <view class="card preview-card">
+    <view class="preview-wrapper" style="{{previewStyle}}">
+      <image 
+        class="preview-image" 
+        src="{{imageTempPath}}" 
+        mode="aspectFit"
+      />
+    </view>
+  </view>
+
+  <!-- 祝福语输入 -->
+  <view class="card blessing-card">
+    <view class="blessing-prefix">{{blessingPrefix}}</view>
+    <textarea 
+      class="blessing-input"
+      placeholder="请输入祝福语..."
+      maxlength="{{maxLength}}"
+      value="{{blessingContent}}"
+      bindinput="handleInput"
+      auto-height
+    />
+    <view class="char-count">
+      <text class="{{blessingContent.length >= maxLength ? 'count-full' : ''}}">{{blessingContent.length}}</text>/{{maxLength}}
+    </view>
+  </view>
+
+  <!-- 确认按钮 -->
+  <button 
+    class="btn-primary" 
+    disabled="{{isSaving}}"
+    bindtap="handleConfirm"
+  >
+    {{isSaving ? '保存中...' : '确认'}}
+  </button>
+</view>
+
+<!-- 分享弹窗 -->
+<view class="modal-overlay" wx:if="{{showShareModal}}" catchtap="closeShareModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-icon">🎉</view>
+    <view class="modal-title">拼图游戏已生成</view>
+    <view class="modal-message">转发给您的好友吧！\n让TA来拼出这份惊喜</view>
+    
+    <button class="modal-btn" open-type="share">
+      转发给好友
+    </button>
+    <button class="modal-btn modal-btn-secondary" bindtap="handleLater">
+      稍后再说
+    </button>
+  </view>
+</view>

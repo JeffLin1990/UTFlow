@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>时光里的你 - 原型设计稿</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #07c160;
+            --primary-dark: #06ad56;
+            --bg-color: #f5f5f5;
+            --card-bg: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-hint: #999999;
+            --border-color: #e5e5e5;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #1a1a2e;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        /* 手机模拟器容器 */
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: var(--bg-color);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 10px solid #1a1a1a;
+        }
+
+        /* 状态栏 */
+        .status-bar {
+            height: 44px;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-bar .time {
+            font-weight: 600;
+        }
+
+        .status-bar .icons {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        /* 导航栏 */
+        .nav-bar {
+            height: 44px;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-bar .back-btn {
+            position: absolute;
+            left: 15px;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .nav-bar .title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* 页面内容 */
+        .page-content {
+            height: calc(100% - 88px);
+            overflow-y: auto;
+            background: var(--bg-color);
+        }
+
+        /* 页面隐藏 */
+        .page {
+            display: none;
+            height: 100%;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== 上传页面 ========== */
+        .upload-area {
+            margin: 20px 15px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .upload-box {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .upload-box:hover {
+            border-color: var(--primary-color);
+            background: rgba(7, 193, 96, 0.05);
+        }
+
+        .upload-box.has-image {
+            border: none;
+        }
+
+        .upload-box .upload-icon {
+            font-size: 48px;
+            color: var(--text-hint);
+            margin-bottom: 10px;
+        }
+
+        .upload-box .upload-text {
+            color: var(--text-hint);
+            font-size: 14px;
+        }
+
+        .upload-box .preview-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-box .replace-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        /* 难度选择 */
+        .difficulty-section {
+            margin: 0 15px 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .difficulty-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .difficulty-option {
+            padding: 12px 8px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .difficulty-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(7, 193, 96, 0.1);
+        }
+
+        .difficulty-option .level {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .difficulty-option .pieces {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* 按钮 */
+        .btn-primary {
+            margin: 20px 15px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(7, 193, 96, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(7, 193, 96, 0.4);
+        }
+
+        .btn-primary:disabled {
+            background: #cccccc;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* 药丸形状居中按钮 */
+        .btn-pill-center {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(7, 193, 96, 0.3);
+        }
+
+        .btn-pill-center:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(7, 193, 96, 0.4);
+        }
+
+        .btn-pill-center:disabled {
+            background: #cccccc;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ========== 祝福语页面 ========== */
+        .blessing-preview {
+            margin: 20px 15px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .blessing-preview img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .blessing-input-section {
+            margin: 0 15px 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .blessing-prefix {
+            font-size: 18px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .blessing-textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 16px;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .blessing-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-hint);
+            margin-top: 8px;
+        }
+
+        /* ========== 拼图游戏页面 ========== */
+        .puzzle-container {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .puzzle-board {
+            width: 100%;
+            aspect-ratio: 1;
+            display: grid;
+            gap: 2px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .puzzle-board.grid-3x3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .puzzle-piece {
+            background-size: 300% 300%;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .puzzle-piece:hover {
+            transform: scale(1.02);
+            z-index: 1;
+        }
+
+        .puzzle-piece.selected {
+            box-shadow: 0 0 0 3px var(--primary-color);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .puzzle-hint {
+            margin: 15px 0;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .puzzle-hint .hint-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .puzzle-hint .hint-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* ========== 海报页面 ========== */
+        .poster-container {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .poster-preview {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .poster-image-wrapper {
+            flex: 1;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .poster-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .poster-blessing {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            max-width: 80%;
+        }
+
+        .poster-frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* 相框选择 */
+        .frame-section {
+            margin-top: 15px;
+        }
+
+        .frame-options {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 5px 0;
+        }
+
+        .frame-option {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            flex-shrink: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .frame-option.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(7, 193, 96, 0.3);
+        }
+
+        .frame-option img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========== 弹窗 ========== */
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 280px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-btn {
+            width: 100%;
+            height: 44px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 22px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .modal-btn.secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        /* 成功动画 */
+        .success-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(7, 193, 96, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            z-index: 99;
+        }
+
+        .success-animation.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-animation .checkmark {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .success-animation .success-text {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        /* 页面切换指示器 */
+        .page-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            z-index: 50;
+        }
+
+        .indicator-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator-dot.active {
+            background: var(--primary-color);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* 页面外部导航 */
+        .external-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .external-nav button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #333;
+            color: white;
+        }
+
+        .external-nav button:hover {
+            background: var(--primary-color);
+        }
+
+        .external-nav button.active {
+            background: var(--primary-color);
+        }
+
+        /* 相框样式：欢乐新年、白色枫木、古朴金属、绚烂钻石 */
+        .frame-newyear {
+            border: 12px solid transparent;
+            background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(135deg, #c41e3a 0%, #d42828 25%, #b71c1c 50%, #c41e3a 75%, #8b0000 100%) border-box;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: inset 0 0 0 2px rgba(255, 215, 0, 0.5);
+            position: relative;
+        }
+        .frame-newyear::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: -12px; right: -12px; bottom: -12px;
+            background: repeating-linear-gradient(105deg, transparent 0, transparent 6px, rgba(255, 215, 0, 0.12) 6px, rgba(255, 215, 0, 0.12) 7px);
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 0;
+            -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+            mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+            -webkit-mask-size: 100% 100%, calc(100% - 24px) calc(100% - 24px);
+            mask-size: 100% 100%, calc(100% - 24px) calc(100% - 24px);
+            -webkit-mask-position: 0 0, 12px 12px;
+            mask-position: 0 0, 12px 12px;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-composite: source-out;
+            mask-composite: subtract;
+        }
+
+        .frame-maple {
+            border: 12px solid transparent;
+            background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(135deg, #f5efe6 0%, #e8dcc8 25%, #ebe0d4 50%, #e8dcc8 75%, #f0e6dc 100%) border-box;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: inset 0 0 0 1px rgba(180, 160, 140, 0.2);
+            position: relative;
+        }
+        .frame-maple::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: -12px; right: -12px; bottom: -12px;
+            background: repeating-linear-gradient(105deg, transparent 0, transparent 4px, rgba(160, 140, 120, 0.12) 4px, rgba(160, 140, 120, 0.12) 5px);
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 0;
+            -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+            mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+            -webkit-mask-size: 100% 100%, calc(100% - 24px) calc(100% - 24px);
+            mask-size: 100% 100%, calc(100% - 24px) calc(100% - 24px);
+            -webkit-mask-position: 0 0, 12px 12px;
+            mask-position: 0 0, 12px 12px;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-composite: source-out;
+            mask-composite: subtract;
+        }
+
+        /* 古朴金属：深古铜、浮雕卷草感（参照复古铜框） */
+        .frame-metal {
+            border: 12px solid transparent;
+            background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(135deg, #3d2e26 0%, #5c4033 18%, #6b4a35 40%, #4a3528 55%, #5c4435 72%, #3d2e26 100%) border-box;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 0 12px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+        .frame-metal::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: -12px; right: -12px; bottom: -12px;
+            background: repeating-linear-gradient(180deg, transparent 0, transparent 2px, rgba(255, 255, 255, 0.05) 2px, rgba(255, 255, 255, 0.05) 3px),
+                repeating-linear-gradient(105deg, transparent 0, transparent 6px, rgba(200, 170, 140, 0.06) 6px, rgba(200, 170, 140, 0.06) 7px);
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 0;
+            -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+            mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+            -webkit-mask-size: 100% 100%, calc(100% - 24px) calc(100% - 24px);
+            mask-size: 100% 100%, calc(100% - 24px) calc(100% - 24px);
+            -webkit-mask-position: 0 0, 12px 12px;
+            mask-position: 0 0, 12px 12px;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-composite: source-out;
+            mask-composite: subtract;
+        }
+
+        .frame-diamond {
+            border: 12px solid transparent;
+            background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(135deg, #d8ecfc 0%, #fff8f8 30%, #ffffff 50%, #f0f8ff 70%, #c0dcec 100%) border-box;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: 0 0 24px rgba(200, 220, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+            position: relative;
+        }
+        .frame-diamond::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: -12px; right: -12px; bottom: -12px;
+            background: repeating-linear-gradient(125deg, transparent 0, transparent 10px, rgba(255, 255, 255, 0.15) 10px, rgba(255, 255, 255, 0.15) 11px);
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 0;
+            -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+            mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+            -webkit-mask-size: 100% 100%, calc(100% - 24px) calc(100% - 24px);
+            mask-size: 100% 100%, calc(100% - 24px) calc(100% - 24px);
+            -webkit-mask-position: 0 0, 12px 12px;
+            mask-position: 0 0, 12px 12px;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-composite: source-out;
+            mask-composite: subtract;
+        }
+
+        /* 过期页面 */
+        .expired-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .expired-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .expired-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .expired-message {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- 手机模拟器 -->
+    <div class="phone-container">
+        <!-- 状态栏 -->
+        <div class="status-bar">
+            <span class="time">9:41</span>
+            <div class="icons">
+                <span>📶</span>
+                <span>📡</span>
+                <span>🔋</span>
+            </div>
+        </div>
+
+        <!-- ========== 页面1: 上传照片 ========== -->
+        <div class="page active" id="page-upload">
+            <div class="nav-bar">
+                <span class="title">上传照片</span>
+            </div>
+            <div class="page-content">
+                <div class="upload-area">
+                    <div class="upload-box" id="uploadBox" onclick="simulateUpload()">
+                        <span class="upload-icon">📷</span>
+                        <span class="upload-text">点击上传照片</span>
+                    </div>
+                </div>
+
+                <div class="difficulty-section">
+                    <div class="section-title">选择拼图难度</div>
+                    <div class="difficulty-options">
+                        <div class="difficulty-option" onclick="selectDifficulty(this, '3x3')">
+                            <div class="level">3×3</div>
+                            <div class="pieces">9块</div>
+                        </div>
+                        <div class="difficulty-option selected" onclick="selectDifficulty(this, '5x5')">
+                            <div class="level">5×5</div>
+                            <div class="pieces">25块</div>
+                        </div>
+                        <div class="difficulty-option" onclick="selectDifficulty(this, '6x6')">
+                            <div class="level">6×6</div>
+                            <div class="pieces">36块</div>
+                        </div>
+                        <div class="difficulty-option" onclick="selectDifficulty(this, '9x9')">
+                            <div class="level">9×9</div>
+                            <div class="pieces">81块</div>
+                        </div>
+                        <div class="difficulty-option" onclick="selectDifficulty(this, '12x12')">
+                            <div class="level">12×12</div>
+                            <div class="pieces">144块</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-pill-center" id="uploadBtn" onclick="goToPage('page-blessing')" disabled>
+                    下一步
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== 页面2: 编辑祝福语 ========== -->
+        <div class="page" id="page-blessing">
+            <div class="nav-bar">
+                <span class="back-btn" onclick="goToPage('page-upload')">‹</span>
+                <span class="title">编辑祝福语</span>
+            </div>
+            <div class="page-content">
+                <div class="blessing-preview">
+                    <img src="https://picsum.photos/400/300?random=1" alt="预览图" id="blessingPreviewImg">
+                </div>
+
+                <div class="blessing-input-section">
+                    <div class="blessing-prefix">时光里的你，</div>
+                    <textarea class="blessing-textarea" id="blessingInput" placeholder="请输入祝福语..." maxlength="20" oninput="updateCharCount()">愿每一天都如阳光般温暖</textarea>
+                    <div class="char-count"><span id="charCount">12</span>/20</div>
+                </div>
+
+                <button class="btn-pill-center" onclick="showShareModal()">
+                    确认
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== 页面3: 拼图游戏 ========== -->
+        <div class="page" id="page-puzzle">
+            <div class="nav-bar">
+                <span class="title">完成拼图</span>
+            </div>
+            <div class="page-content">
+                <div class="puzzle-container">
+                    <div class="puzzle-board grid-3x3" id="puzzleBoard">
+                        <!-- 拼图块通过JS生成 -->
+                    </div>
+
+                    <div class="puzzle-hint">
+                        <div class="hint-title">参考原图</div>
+                        <img src="https://picsum.photos/400/300?random=1" alt="参考图" class="hint-image">
+                    </div>
+
+                    <button class="btn-primary" onclick="completePuzzle()">
+                        🎉 模拟完成拼图
+                    </button>
+                </div>
+            </div>
+
+            <!-- 成功动画 -->
+            <div class="success-animation" id="successAnimation">
+                <div class="checkmark">✓</div>
+                <div class="success-text">拼图完成！</div>
+            </div>
+        </div>
+
+        <!-- ========== 页面4: 海报展示 ========== -->
+        <div class="page" id="page-poster">
+            <div class="nav-bar">
+                <span class="back-btn" onclick="goToPage('page-puzzle')">‹</span>
+                <span class="title">专属海报</span>
+            </div>
+            <div class="page-content">
+                <div class="poster-container">
+                    <div class="poster-preview">
+                        <div class="poster-image-wrapper" id="posterWrapper">
+                            <img src="https://picsum.photos/400/500?random=1" alt="海报" class="poster-image">
+                            <div class="poster-blessing">时光里的你，愿每一天都如阳光般温暖</div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="goToPage('page-frame')">
+                        下一步 - 选择相框
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 页面5: 相框选择 ========== -->
+        <div class="page" id="page-frame">
+            <div class="nav-bar">
+                <span class="back-btn" onclick="goToPage('page-poster')">‹</span>
+                <span class="title">选择相框</span>
+            </div>
+            <div class="page-content">
+                <div class="poster-container">
+                    <div class="poster-preview">
+                        <div class="poster-image-wrapper frame-newyear" id="framedPoster">
+                            <img src="https://picsum.photos/400/500?random=1" alt="海报" class="poster-image">
+                            <div class="poster-blessing">时光里的你，愿每一天都如阳光般温暖</div>
+                        </div>
+                    </div>
+
+                    <div class="frame-section">
+                        <div class="section-title">选择相框样式</div>
+                        <div class="frame-options">
+                            <div class="frame-option selected" onclick="selectFrame(this, 'newyear')">
+                                <div style="width:100%;height:100%;background:linear-gradient(135deg, #c41e3a, #d42828, #8b0000);display:flex;align-items:center;justify-content:center;color:#ffd700;font-size:10px;">欢乐新年</div>
+                            </div>
+                            <div class="frame-option" onclick="selectFrame(this, 'maple')">
+                                <div style="width:100%;height:100%;background:linear-gradient(135deg, #f5efe6, #e8dcc8);display:flex;align-items:center;justify-content:center;color:#6b5d4f;font-size:10px;">白色枫木</div>
+                            </div>
+                            <div class="frame-option" onclick="selectFrame(this, 'metal')">
+                                <div style="width:100%;height:100%;background:linear-gradient(90deg, #4a4035, #6b5d4f, #5c5044);display:flex;align-items:center;justify-content:center;color:#c9b896;font-size:10px;">古朴金属</div>
+                            </div>
+                            <div class="frame-option" onclick="selectFrame(this, 'diamond')">
+                                <div style="width:100%;height:100%;background:linear-gradient(135deg, #e8f4fc, #ffffff);display:flex;align-items:center;justify-content:center;color:#5a7a9a;font-size:10px;">绚烂钻石</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="goToPage('page-save')">
+                        完成
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 页面6: 保存海报 ========== -->
+        <div class="page" id="page-save">
+            <div class="nav-bar">
+                <span class="back-btn" onclick="goToPage('page-frame')">‹</span>
+                <span class="title">保存海报</span>
+            </div>
+            <div class="page-content">
+                <div class="poster-container">
+                    <div class="poster-preview">
+                        <div class="poster-image-wrapper frame-newyear" id="finalPoster">
+                            <img src="https://picsum.photos/400/500?random=1" alt="最终海报" class="poster-image">
+                            <div class="poster-blessing">时光里的你，愿每一天都如阳光般温暖</div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" onclick="showSaveSuccess()">
+                        💾 保存到相册
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 页面7: 链接过期 ========== -->
+        <div class="page" id="page-expired">
+            <div class="nav-bar">
+                <span class="title">时光里的你</span>
+            </div>
+            <div class="page-content">
+                <div class="expired-container">
+                    <div class="expired-icon">⏰</div>
+                    <div class="expired-title">拼图已过期</div>
+                    <div class="expired-message">不如自己创建一个吧！<br>为您的好友送上专属祝福</div>
+                    <button class="btn-primary" style="margin-top: 30px; width: 200px;" onclick="goToPage('page-upload')">
+                        创建拼图
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 分享弹窗 -->
+        <div class="modal-overlay" id="shareModal">
+            <div class="modal-content">
+                <div class="modal-icon">🎉</div>
+                <div class="modal-title">拼图游戏已生成</div>
+                <div class="modal-message">转发给您的好友吧！<br>让TA来拼出这份惊喜</div>
+                <button class="modal-btn" onclick="simulateShare()">转发给好友</button>
+                <button class="modal-btn secondary" onclick="closeShareModal()">稍后再说</button>
+            </div>
+        </div>
+
+        <!-- 保存成功弹窗 -->
+        <div class="modal-overlay" id="saveModal">
+            <div class="modal-content">
+                <div class="modal-icon">✅</div>
+                <div class="modal-title">保存成功</div>
+                <div class="modal-message">海报已保存到您的相册</div>
+                <button class="modal-btn" onclick="closeSaveModal()">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 外部导航（用于演示切换页面） -->
+    <div class="external-nav">
+        <button class="active" onclick="goToPage('page-upload')">上传</button>
+        <button onclick="goToPage('page-blessing')">祝福语</button>
+        <button onclick="goToPage('page-puzzle')">拼图</button>
+        <button onclick="goToPage('page-poster')">海报</button>
+        <button onclick="goToPage('page-frame')">相框</button>
+        <button onclick="goToPage('page-save')">保存</button>
+        <button onclick="goToPage('page-expired')">过期</button>
+    </div>
+
+    <script>
+        // 模拟上传图片
+        function simulateUpload() {
+            const uploadBox = document.getElementById('uploadBox');
+            uploadBox.innerHTML = `
+                <img src="https://picsum.photos/400/300?random=${Date.now()}" class="preview-image" alt="预览">
+                <span class="replace-btn">更换照片</span>
+            `;
+            uploadBox.classList.add('has-image');
+            document.getElementById('uploadBtn').disabled = false;
+        }
+
+        // 选择难度
+        function selectDifficulty(element, level) {
+            document.querySelectorAll('.difficulty-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        // 更新字符计数
+        function updateCharCount() {
+            const input = document.getElementById('blessingInput');
+            const count = document.getElementById('charCount');
+            count.textContent = input.value.length;
+        }
+
+        // 页面切换
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            // 更新外部导航按钮状态
+            document.querySelectorAll('.external-nav button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const btnMap = {
+                'page-upload': 0,
+                'page-blessing': 1,
+                'page-puzzle': 2,
+                'page-poster': 3,
+                'page-frame': 4,
+                'page-save': 5,
+                'page-expired': 6
+            };
+            document.querySelectorAll('.external-nav button')[btnMap[pageId]].classList.add('active');
+
+            // 如果是拼图页面，生成拼图
+            if (pageId === 'page-puzzle') {
+                generatePuzzle();
+            }
+        }
+
+        // 生成拼图
+        function generatePuzzle() {
+            const board = document.getElementById('puzzleBoard');
+            board.innerHTML = '';
+            
+            const positions = [
+                '0% 0%', '50% 0%', '100% 0%',
+                '0% 50%', '50% 50%', '100% 50%',
+                '0% 100%', '50% 100%', '100% 100%'
+            ];
+            
+            // 打乱顺序
+            const shuffled = [...positions].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach((pos, index) => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                piece.style.backgroundImage = 'url(https://picsum.photos/400/400?random=1)';
+                piece.style.backgroundPosition = pos;
+                piece.onclick = () => selectPiece(piece);
+                board.appendChild(piece);
+            });
+        }
+
+        let selectedPiece = null;
+
+        // 选择拼图块
+        function selectPiece(piece) {
+            if (selectedPiece === null) {
+                selectedPiece = piece;
+                piece.classList.add('selected');
+            } else if (selectedPiece === piece) {
+                selectedPiece.classList.remove('selected');
+                selectedPiece = null;
+            } else {
+                // 交换位置
+                const tempBg = selectedPiece.style.backgroundPosition;
+                selectedPiece.style.backgroundPosition = piece.style.backgroundPosition;
+                piece.style.backgroundPosition = tempBg;
+                
+                selectedPiece.classList.remove('selected');
+                selectedPiece = null;
+            }
+        }
+
+        // 完成拼图
+        function completePuzzle() {
+            const animation = document.getElementById('successAnimation');
+            animation.classList.add('active');
+            
+            setTimeout(() => {
+                animation.classList.remove('active');
+                goToPage('page-poster');
+            }, 2000);
+        }
+
+        // 显示分享弹窗
+        function showShareModal() {
+            document.getElementById('shareModal').classList.add('active');
+        }
+
+        // 关闭分享弹窗
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        // 模拟分享
+        function simulateShare() {
+            closeShareModal();
+            alert('模拟：已打开微信好友选择界面');
+            // 模拟用户B收到链接后打开
+            setTimeout(() => {
+                goToPage('page-puzzle');
+            }, 500);
+        }
+
+        // 选择相框
+        function selectFrame(element, frameType) {
+            document.querySelectorAll('.frame-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+
+            const framedPoster = document.getElementById('framedPoster');
+            const finalPoster = document.getElementById('finalPoster');
+            
+            // 移除所有相框类
+            framedPoster.className = 'poster-image-wrapper';
+            finalPoster.className = 'poster-image-wrapper';
+            
+            // 添加选中的相框类
+            framedPoster.classList.add('frame-' + frameType);
+            finalPoster.classList.add('frame-' + frameType);
+        }
+
+        // 显示保存成功
+        function showSaveSuccess() {
+            document.getElementById('saveModal').classList.add('active');
+        }
+
+        // 关闭保存弹窗
+        function closeSaveModal() {
+            document.getElementById('saveModal').classList.remove('active');
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCharCount();
+        });
+    </script>
+</body>
+</html>

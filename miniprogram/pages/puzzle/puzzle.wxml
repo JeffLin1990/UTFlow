@@ -1,0 +1,41 @@
+<!--pages/puzzle/puzzle.wxml-->
+<view class="container">
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载拼图中...</view>
+  </view>
+
+  <!-- 拼图游戏 -->
+  <block wx:else>
+    <!-- 拼图板 -->
+    <view class="puzzle-wrapper">
+      <view 
+        class="puzzle-board" 
+        style="width: {{boardWidth}}px; height: {{boardHeight}}px; grid-template-columns: repeat({{gridSize}}, 1fr);"
+      >
+        <block wx:for="{{pieces}}" wx:key="id">
+          <view 
+            class="puzzle-piece {{selectedIndex === item.currentIndex ? 'selected' : ''}} {{isCompleted ? 'completed' : ''}}"
+            style="width: {{pieceWidth}}px; height: {{pieceHeight}}px;"
+            data-index="{{item.currentIndex}}"
+            bindtap="handlePieceTap"
+          >
+            <view 
+              class="piece-image"
+              style="background-image: url({{imageUrl}}); background-size: {{boardWidth}}px {{boardHeight}}px; background-position: -{{item.col * pieceWidth}}px -{{item.row * pieceHeight}}px;"
+            ></view>
+            <view class="piece-overlay" wx:if="{{selectedIndex === item.currentIndex}}"></view>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <!-- 按钮区域 -->
+    <view class="button-area" wx:if="{{!isCompleted}}">
+      <button class="btn-test" bindtap="handleSimulateComplete">
+        🎮 模拟完成拼图
+      </button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,59 @@
+<!--pages/upload/upload.wxml-->
+<view class="container">
+  <!-- 图片上传区域 -->
+  <view class="card upload-card">
+    <view class="upload-box {{hasImage ? 'has-image' : ''}}" bindtap="{{hasImage ? '' : 'handleChooseImage'}}">
+      <!-- 未选择图片时显示上传提示 -->
+      <block wx:if="{{!hasImage}}">
+        <view class="upload-icon">📷</view>
+        <view class="upload-text">点击上传照片</view>
+        <view class="upload-hint">支持jpg、png格式，最大30MB</view>
+      </block>
+      
+      <!-- 已选择图片时显示预览 -->
+      <block wx:else>
+        <image 
+          class="preview-image" 
+          src="{{imageInfo.tempFilePath}}" 
+          mode="widthFix"
+        />
+        <view class="replace-btn" catchtap="handleReplaceImage">
+          <text>更换照片</text>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 图片信息 -->
+    <view class="image-info" wx:if="{{hasImage && imageInfo}}">
+      <text>尺寸: {{imageInfo.width}} × {{imageInfo.height}}</text>
+      <text>大小: {{imageInfo.sizeStr}}</text>
+
+    </view>
+  </view>
+
+  <!-- 难度选择区域 -->
+  <view class="card difficulty-card">
+    <view class="section-title">选择拼图难度</view>
+    <view class="difficulty-options">
+      <view 
+        class="difficulty-option {{selectedDifficulty === item.key ? 'selected' : ''}}"
+        wx:for="{{difficulties}}"
+        wx:key="key"
+        data-difficulty="{{item.key}}"
+        bindtap="handleSelectDifficulty"
+      >
+        <view class="difficulty-level">{{item.label}}</view>
+        <view class="difficulty-pieces">{{item.pieces}}块</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 下一步按钮 -->
+  <button 
+    class="btn-primary" 
+    disabled="{{!hasImage || isUploading}}"
+    bindtap="handleNext"
+  >
+    {{isUploading ? '上传中...' : '下一步'}}
+  </button>
+</view>

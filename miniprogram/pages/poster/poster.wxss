@@ -1,0 +1,374 @@
+/* pages/poster/poster.wxss */
+
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #f5f5f5;
+}
+
+/* 海报卡片 */
+.poster-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.poster-wrapper {
+  position: relative;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.poster-image {
+  width: 100%;
+  /* 高度自适应，完整显示图片 */
+  display: block;
+}
+
+/* 祝福语标签 */
+.blessing-tag {
+  position: absolute;
+  bottom: 30rpx;
+  left: 30rpx;
+  right: 30rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  padding: 16rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 相框样式：欢乐新年、白色枫木、古朴金属、绚烂钻石，边框固定 24rpx */
+.frame-newyear {
+  border: 24rpx solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #c41e3a 0%, #d42828 25%, #b71c1c 50%, #c41e3a 75%, #8b0000 100%) border-box;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: inset 0 0 0 2rpx rgba(255, 215, 0, 0.5);
+  position: relative;
+}
+
+.frame-newyear::before {
+  content: '';
+  position: absolute;
+  top: -24rpx;
+  left: -24rpx;
+  right: -24rpx;
+  bottom: -24rpx;
+  background: repeating-linear-gradient(
+    105deg,
+    transparent 0,
+    transparent 12rpx,
+    rgba(255, 215, 0, 0.12) 12rpx,
+    rgba(255, 215, 0, 0.12) 14rpx
+  );
+  border-radius: 16rpx;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+  mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 100%, calc(100% - 48rpx) calc(100% - 48rpx);
+  mask-size: 100% 100%, calc(100% - 48rpx) calc(100% - 48rpx);
+  -webkit-mask-position: 0 0, 24rpx 24rpx;
+  mask-position: 0 0, 24rpx 24rpx;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+}
+
+.frame-maple {
+  border: 24rpx solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #f5efe6 0%, #e8dcc8 25%, #ebe0d4 50%, #e8dcc8 75%, #f0e6dc 100%) border-box;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: inset 0 0 0 1rpx rgba(180, 160, 140, 0.2);
+  position: relative;
+}
+
+.frame-maple::before {
+  content: '';
+  position: absolute;
+  top: -24rpx;
+  left: -24rpx;
+  right: -24rpx;
+  bottom: -24rpx;
+  background: repeating-linear-gradient(
+    105deg,
+    transparent 0,
+    transparent 8rpx,
+    rgba(160, 140, 120, 0.12) 8rpx,
+    rgba(160, 140, 120, 0.12) 10rpx
+  );
+  border-radius: 16rpx;
+  pointer-events: none;
+  z-index: 0;
+  /* 花纹仅显示在边框区域，不覆盖照片 */
+  -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+  mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 100%, calc(100% - 48rpx) calc(100% - 48rpx);
+  mask-size: 100% 100%, calc(100% - 48rpx) calc(100% - 48rpx);
+  -webkit-mask-position: 0 0, 24rpx 24rpx;
+  mask-position: 0 0, 24rpx 24rpx;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+}
+
+/* 古朴金属：深古铜、浮雕卷草感、内缘珠点（参照复古铜框） */
+.frame-metal {
+  border: 24rpx solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #3d2e26 0%, #5c4033 18%, #6b4a35 40%, #4a3528 55%, #5c4435 72%, #3d2e26 100%) border-box;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: inset 0 0 0 1rpx rgba(0, 0, 0, 0.35), inset 0 0 12rpx rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.frame-metal::before {
+  content: '';
+  position: absolute;
+  top: -24rpx;
+  left: -24rpx;
+  right: -24rpx;
+  bottom: -24rpx;
+  background: repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 3rpx,
+      rgba(255, 255, 255, 0.05) 3rpx,
+      rgba(255, 255, 255, 0.05) 5rpx
+    ),
+    repeating-linear-gradient(
+      105deg,
+      transparent 0,
+      transparent 12rpx,
+      rgba(200, 170, 140, 0.06) 12rpx,
+      rgba(200, 170, 140, 0.06) 14rpx
+    );
+  border-radius: 16rpx;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+  mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 100%, calc(100% - 48rpx) calc(100% - 48rpx);
+  mask-size: 100% 100%, calc(100% - 48rpx) calc(100% - 48rpx);
+  -webkit-mask-position: 0 0, 24rpx 24rpx;
+  mask-position: 0 0, 24rpx 24rpx;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+}
+
+.frame-diamond {
+  border: 24rpx solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, #d8ecfc 0%, #fff8f8 30%, #ffffff 50%, #f0f8ff 70%, #c0dcec 100%) border-box;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: 0 0 24rpx rgba(200, 220, 255, 0.5), inset 0 0 0 1rpx rgba(255, 255, 255, 0.65);
+  position: relative;
+}
+
+.frame-diamond::before {
+  content: '';
+  position: absolute;
+  top: -24rpx;
+  left: -24rpx;
+  right: -24rpx;
+  bottom: -24rpx;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0,
+    transparent 20rpx,
+    rgba(255, 255, 255, 0.15) 20rpx,
+    rgba(255, 255, 255, 0.15) 22rpx
+  );
+  border-radius: 16rpx;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+  mask-image: linear-gradient(#fff, #fff), linear-gradient(#000, #000);
+  -webkit-mask-size: 100% 100%, calc(100% - 48rpx) calc(100% - 48rpx);
+  mask-size: 100% 100%, calc(100% - 48rpx) calc(100% - 48rpx);
+  -webkit-mask-position: 0 0, 24rpx 24rpx;
+  mask-position: 0 0, 24rpx 24rpx;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+}
+
+/* 相框选择区域 */
+.frame-section {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.frame-options {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.frame-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16rpx;
+  border: 4rpx solid #e5e5e5;
+  border-radius: 16rpx;
+  transition: all 0.3s;
+}
+
+.frame-option.selected {
+  border-color: #07c160;
+  background: rgba(7, 193, 96, 0.1);
+}
+
+.frame-preview {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.frame-preview-newyear {
+  background: linear-gradient(135deg, #c41e3a, #d42828, #8b0000);
+  box-shadow: inset 0 0 0 2rpx rgba(255, 215, 0, 0.5);
+}
+
+.frame-preview-maple {
+  background: linear-gradient(135deg, #f5efe6, #e8dcc8);
+  box-shadow: inset 0 0 0 2rpx rgba(180, 160, 140, 0.35);
+  background-image: linear-gradient(135deg, #f5efe6, #e8dcc8),
+    repeating-linear-gradient(105deg, transparent 0, transparent 4rpx, rgba(160, 140, 120, 0.2) 4rpx, rgba(160, 140, 120, 0.2) 5rpx);
+}
+
+.frame-preview-metal {
+  background: linear-gradient(135deg, #3d2e26, #5c4033, #4a3528, #3d2e26);
+  box-shadow: inset 0 0 0 2rpx rgba(0, 0, 0, 0.4), inset 0 0 6rpx rgba(0, 0, 0, 0.2);
+  background-image: linear-gradient(135deg, #3d2e26, #6b4a35),
+    repeating-linear-gradient(180deg, transparent 0, transparent 2rpx, rgba(255,255,255,0.05) 2rpx, rgba(255,255,255,0.05) 3rpx);
+}
+
+.frame-preview-diamond {
+  background: linear-gradient(135deg, #d8ecfc, #ffffff, #f0f8ff);
+  box-shadow: 0 0 10rpx rgba(200, 220, 255, 0.6), inset 0 0 0 1rpx rgba(255, 255, 255, 0.5);
+  background-image: linear-gradient(135deg, #d8ecfc, #ffffff),
+    repeating-linear-gradient(125deg, transparent 0, transparent 8rpx, rgba(255,255,255,0.25) 8rpx, rgba(255,255,255,0.25) 9rpx);
+}
+
+.frame-name {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.frame-option.selected .frame-name {
+  color: #07c160;
+}
+
+/* 按钮 */
+.btn-primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100rpx;
+  margin: 30rpx 0;
+  background: linear-gradient(135deg, #07c160, #06ad56);
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: 50rpx;
+  border: none;
+  box-shadow: 0 8rpx 30rpx rgba(7, 193, 96, 0.3);
+}
+
+.btn-save {
+  font-size: 36rpx;
+}
+
+/* Canvas隐藏 */
+.poster-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+}
+
+/* 弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  width: 560rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 50rpx 40rpx;
+  text-align: center;
+}
+
+.modal-icon {
+  font-size: 96rpx;
+  margin-bottom: 30rpx;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.modal-message {
+  font-size: 28rpx;
+  color: #666666;
+  margin-bottom: 40rpx;
+}
+
+.modal-btn {
+  width: 100%;
+  height: 88rpx;
+  background: #07c160;
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

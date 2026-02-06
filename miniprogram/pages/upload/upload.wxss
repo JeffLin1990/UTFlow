@@ -1,0 +1,165 @@
+/* pages/upload/upload.wxss */
+
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 上传卡片 */
+.upload-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 上传区域 */
+.upload-box {
+  width: 100%;
+  min-height: 300rpx;
+  border: 4rpx dashed #e5e5e5;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+/* 未选择图片时保持固定比例 */
+.upload-box:not(.has-image) {
+  aspect-ratio: 4/3;
+}
+
+.upload-box.has-image {
+  border: none;
+  background: transparent;
+  /* 有图片时移除固定比例，让图片自适应 */
+  aspect-ratio: unset;
+}
+
+.upload-icon {
+  font-size: 96rpx;
+  margin-bottom: 20rpx;
+}
+
+.upload-text {
+  font-size: 32rpx;
+  color: #666666;
+  margin-bottom: 10rpx;
+}
+
+.upload-hint {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 预览图片 */
+.preview-image {
+  width: 100%;
+  /* 使用 widthFix 模式时高度自动计算 */
+  border-radius: 16rpx;
+  display: block;
+}
+
+/* 更换按钮 */
+.replace-btn {
+  position: absolute;
+  bottom: 20rpx;
+  right: 20rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  padding: 12rpx 24rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+}
+
+/* 图片信息 */
+.image-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 难度选择卡片 */
+.difficulty-card {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+/* 难度选项网格 */
+.difficulty-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+}
+
+.difficulty-option {
+  padding: 24rpx 16rpx;
+  border: 4rpx solid #e5e5e5;
+  border-radius: 16rpx;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.difficulty-option.selected {
+  border-color: #07c160;
+  background: rgba(7, 193, 96, 0.1);
+}
+
+.difficulty-level {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.difficulty-pieces {
+  font-size: 24rpx;
+  color: #666666;
+  margin-top: 8rpx;
+}
+
+.difficulty-option.selected .difficulty-level,
+.difficulty-option.selected .difficulty-pieces {
+  color: #07c160;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 400rpx;
+  height: 100rpx;
+  margin: 40rpx auto;
+  background: linear-gradient(135deg, #07c160, #06ad56);
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: 50rpx;
+  border: none;
+  box-shadow: 0 8rpx 30rpx rgba(7, 193, 96, 0.3);
+}
+
+.btn-primary[disabled] {
+  background: #cccccc;
+  box-shadow: none;
+}
